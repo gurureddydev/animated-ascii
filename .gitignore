@@ -1,0 +1,30 @@
+# Python environments & cache
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Personal portrait & local image assets (never commit private photos)
+my-portrait.js
+*.jpg
+*.jpeg
+*.png
+*.webp
+*.avif
+*.gif
+
+# Rendered videos & output folders
+*.mp4
+*.webm
+*.mov
+edited-videos/
+proposal-hd-videos/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/

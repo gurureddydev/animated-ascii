@@ -7,22 +7,35 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <canvas id="portrait" aria-label="An animated portrait drawn with ASCII characters"></canvas>
+  <canvas id="portrait" role="img" aria-label="An animated portrait drawn with ASCII characters"></canvas>
 
   <!-- Shown only when no photo is embedded yet -->
   <div id="welcome" hidden>
     <h1>Animated ASCII Portrait</h1>
     <p>Turn any photo into a living, breathing portrait made of characters.<br />
        Your photo stays on your computer: nothing is uploaded.</p>
-    <label class="button">Choose a photo<input id="picker" type="file" accept="image/*" hidden /></label>
+    <label class="button" tabindex="0" role="button">Choose a photo<input id="picker" type="file" accept="image/*" hidden /></label>
     <p class="small">or drop one anywhere on this page</p>
   </div>
 
-  <div id="toast" hidden></div>
+  <div id="controls" role="toolbar" aria-label="Portrait controls" hidden>
+    <button type="button" id="btn-reel" title="Toggle 9:16 Reels Studio + 10x Code (L)">Reel</button>
+    <button type="button" id="btn-mode" title="Switch style: Crystal 3D / ASCII 3D (M)">Crystal</button>
+    <button type="button" id="btn-pause" title="Pause or resume animation (Space)">Pause</button>
+    <button type="button" id="btn-theme" title="Toggle dark or paper theme (T)">Theme</button>
+    <button type="button" id="btn-calib" title="Calibrate eyes and chin (C)">Setup</button>
+    <button type="button" id="btn-photo" title="Load a different photo">Photo</button>
+    <button type="button" id="btn-record" title="Record WebM video (V)" hidden>Record</button>
+    <button type="button" id="btn-save" title="Save current frame as PNG (S)">Save</button>
+  </div>
+
+  <div id="toast" role="status" aria-live="polite" hidden></div>
 
   <script src="portrait.js"></script>
   <!-- Your own photo + settings (created by tools/embed-photo.js, never committed) -->
   <script src="my-portrait.js" onerror="this.remove()"></script>
+  <script src="crystal-art.js"></script>
+  <script src="reels-studio.js"></script>
   <script src="animated-ascii.js"></script>
 </body>
 </html>
